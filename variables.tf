@@ -218,7 +218,7 @@ variable "reloader_image" {
 variable "reloader_image_version" {
   type        = string
   description = "The version or digest for the reloader image to deploy. If changing the value, ensure it is compatible with the chart version set in reloader_chart_version."
-  default     = "v1.4.24-ubi@sha256:adaeb17acdf467833f384dcb8ba2f0641b3ce2d12507b836c7b40404396428ba" # datasource: ghcr.io/stakater/reloader
+  default     = "v1.4.25-ubi@sha256:38ccdc1f92f1d122306ae785b49f8af3ad74f0f28cca1341ae5ea68141553b38" # datasource: ghcr.io/stakater/reloader
   nullable    = false
   validation {
     condition     = can(regex("(^v\\d+\\.\\d+.\\d+(\\-\\w+)?(\\@sha256\\:\\w+){0,1})$", var.reloader_image_version))
@@ -236,7 +236,7 @@ variable "reloader_chart_location" {
 variable "reloader_chart_version" {
   type        = string
   description = "The version of the Reloader Helm chart. Ensure that the chart version is compatible with the image version specified in reloader_image_version."
-  default     = "2.2.20" # registryUrl: stakater.github.io/stakater-charts
+  default     = "2.2.21" # registryUrl: stakater.github.io/stakater-charts
   nullable    = false
 }
 
